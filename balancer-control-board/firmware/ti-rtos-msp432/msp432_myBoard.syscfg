@@ -1,0 +1,75 @@
+/**
+ * These arguments were used when this file was generated. They will be automatically applied on subsequent loads
+ * via the GUI or CLI. Run CLI with '--help' for additional information on how to override these arguments.
+ * @cliArgs --board "/ti/boards/MSP_EXP432E401Y" --product "simplelink_msp432e4_sdk@4.20.00.12"
+ * @versions {"data":"2020021217","timestamp":"2020021217","tool":"1.4.0+1234","templates":"2020021217"}
+ */
+
+/**
+ * Import the modules used in this configuration.
+ */
+const GPIO  = scripting.addModule("/ti/drivers/GPIO", {}, false);
+const GPIO1 = GPIO.addInstance();
+const GPIO2 = GPIO.addInstance();
+const GPIO3 = GPIO.addInstance();
+const GPIO4 = GPIO.addInstance();
+const I2C   = scripting.addModule("/ti/drivers/I2C", {}, false);
+const I2C1  = I2C.addInstance();
+const Power = scripting.addModule("/ti/drivers/Power");
+const RTOS  = scripting.addModule("/ti/drivers/RTOS");
+const SPI   = scripting.addModule("/ti/drivers/SPI", {}, false);
+const SPI1  = SPI.addInstance();
+const UART  = scripting.addModule("/ti/drivers/UART", {}, false);
+const UART1 = UART.addInstance();
+
+/**
+ * Write custom configuration values to the imported modules.
+ */
+GPIO1.$name           = "CONFIG_GPIO_0";
+GPIO1.$hardware       = system.deviceData.board.components.D1;
+GPIO1.gpioPin.$assign = "expansion.87";
+
+GPIO2.$name              = "ESC_LEFT_CS";
+GPIO2.mode               = "Output";
+GPIO2.initialOutputState = "High";
+GPIO2.gpioPin.$assign    = "boosterpack.40";
+
+GPIO3.$name              = "ESC_RIGHT_CS";
+GPIO3.mode               = "Output";
+GPIO3.initialOutputState = "High";
+GPIO3.gpioPin.$assign    = "boosterpack.31";
+
+GPIO4.$name           = "MPU_ON";
+GPIO4.gpioPin.$assign = "boosterpack2.28";
+
+I2C1.$name              = "CONFIG_I2C_0";
+I2C1.maxBitRate         = 400000;
+I2C1.i2c.$name          = "MyI2C1";
+I2C1.i2c.$assign        = "I2C0";
+I2C1.i2c.sdaPin.$assign = "boosterpack.10";
+I2C1.i2c.sclPin.$assign = "boosterpack.9";
+
+RTOS.timer0.resource.$name = "MyTimer1";
+
+SPI1.$name               = "CONFIG_SPI_0";
+SPI1.duplex              = "Master TX Only";
+SPI1.minDmaTransferSize  = 65535;
+SPI1.spi.$name           = "MySSI1";
+SPI1.spi.sclkPin.$assign = "boosterpack.7";
+
+UART1.$name      = "CONFIG_UART_0";
+UART1.$hardware  = system.deviceData.board.components.XDS110UART;
+UART1.uart.$name = "MyUART1";
+
+/**
+ * Pinmux solution for unlocked pins/peripherals. This ensures that minor changes to the automatic solver in a future
+ * version of the tool will not impact the pinmux you originally saw.  These lines can be completely deleted in order to
+ * re-solve from scratch.
+ */
+RTOS.timer0.resource.$suggestSolution  = "Timer0";
+SPI1.spi.$suggestSolution              = "SSI2";
+SPI1.spi.mosiPin.$suggestSolution      = "2";
+SPI1.spi.dmaTxChannel.$suggestSolution = "UDMA_CH13";
+UART1.uart.$suggestSolution            = "UART0";
+UART1.uart.txPin.$suggestSolution      = "34";
+UART1.uart.rxPin.$suggestSolution      = "33";

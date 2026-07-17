@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="1250" viewBox="0 0 2200 1250">
+<defs><linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#24364A"/><stop offset="1" stop-color="#4D6DC6"/></linearGradient><filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="8" dy="10" stdDeviation="5" flood-color="#C9D4E0" flood-opacity="0.55"/></filter><marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L12,6 L0,12 Z" fill="#748396"/></marker><marker id="arrowDark" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L12,6 L0,12 Z" fill="#546679"/></marker></defs>
+<rect width="2200" height="1250" fill="#EEF2F6"/><rect x="70" y="55" width="2060" height="140" fill="url(#hdr)"/>
+<text x="125" y="125" font-family="Arial Unicode MS, Arial, sans-serif" font-size="54" font-weight="700" fill="white" text-anchor="start">Bucle de control en temps real</text>
+<text x="125" y="170" font-family="Arial Unicode MS, Arial, sans-serif" font-size="27" font-weight="400" fill="#DDE8F7" text-anchor="start">De la lectura de la IMU a les consignes SPI diferencials dels dos ESCs</text>
+<rect x="100" y="245" width="2000" height="885" rx="24" fill="white" stroke="#E2E8F0" stroke-width="2" filter="url(#shadow)"/>
+<rect x="1260" y="270" width="253" height="48" rx="24" fill="#25B96F"/>
+<text x="1284" y="302" font-family="Arial Unicode MS, Arial, sans-serif" font-size="25" font-weight="700" fill="white" text-anchor="start">Placa central</text>
+<rect x="1620" y="270" width="343" height="48" rx="24" fill="#2F9BDA"/>
+<text x="1644" y="302" font-family="Arial Unicode MS, Arial, sans-serif" font-size="25" font-weight="700" fill="white" text-anchor="start">RTOS · període 1 ms</text>
+<rect x="260" y="255" width="860" height="55" rx="16" fill="#F8FBFD" stroke="#DDE7F0" stroke-width="2"/>
+<text x="285" y="290" font-family="Arial Unicode MS, Arial, sans-serif" font-size="25" font-weight="700" fill="#233044" text-anchor="start">θ[k] = α·(θ[k-1] + ω·Δt) + (1-α)·θacc</text>
+<text x="850" y="290" font-family="Arial Unicode MS, Arial, sans-serif" font-size="24" font-weight="400" fill="#5C6A7E" text-anchor="start">   |   Δt = 1 ms</text>
+<rect x="150" y="350" width="300" height="185" rx="20" fill="#F7FAFC" stroke="#DCE5EE" stroke-width="2" filter="url(#shadow)"/>
+<rect x="150" y="350" width="9" height="185" rx="8" fill="#2F9BDA"/>
+<circle cx="204" cy="404" r="28" fill="#2F9BDA"/>
+<text x="204" y="415" font-family="Arial Unicode MS, Arial, sans-serif" font-size="30" font-weight="700" fill="white" text-anchor="middle">1</text>
+<text x="255" y="411" font-family="Arial Unicode MS, Arial, sans-serif" font-size="27" font-weight="700" fill="#233044" text-anchor="start">Adquisició IMU</text>
+<text x="255" y="457" font-family="Arial Unicode MS, Arial, sans-serif" font-size="22" font-weight="400" fill="#5C6A7E" text-anchor="start">Accel + giròscop</text>
+<text x="255" y="488" font-family="Arial Unicode MS, Arial, sans-serif" font-size="22" font-weight="400" fill="#5C6A7E" text-anchor="start">I2C · mostra angle</text>
+<rect x="515" y="350" width="300" height="185" rx="20" fill="#F7FAFC" stroke="#DCE5EE" stroke-width="2" filter="url(#shadow)"/>
+<rect x="515" y="350" width="9" height="185" rx="8" fill="#2F9BDA"/>
+<circle cx="569" cy="404" r="28" fill="#2F9BDA"/>
+<text x="569" y="415" font-family="Arial Unicode MS, Arial, sans-serif" font-size="30" font-weight="700" fill="white" text-anchor="middle">2</text>
+<text x="620" y="411" font-family="Arial Unicode MS, Arial, sans-serif" font-size="27" font-weight="700" fill="#233044" text-anchor="start">Fusió sensorial</text>
+<text x="620" y="457" font-family="Arial Unicode MS, Arial, sans-serif" font-size="22" font-weight="400" fill="#5C6A7E" text-anchor="start">Filtre complementari</text>
+<text x="620" y="488" font-family="Arial Unicode MS, Arial, sans-serif" font-size="22" font-weight="400" fill="#5C6A7E" text-anchor="start">α = 0,98</text>
+<rect x="880" y="350" width="300" height="185" rx="20" fill="#F7FAFC" stroke="#DCE5EE" stroke-width="2" filter="url(#shadow)"/>
+<rect x="880" y="350" width="9" height="185" rx="8" fill="#F4A12A"/>
+<circle cx="934" cy="404" r="28" fill="#F4A12A"/>
+<text x="934" y="415" font-family="Arial Unicode MS, Arial, sans-serif" font-size="30" font-weight="700" fill="white" text-anchor="middle">3</text>
+<text x="985" y="411" font-family="Arial Unicode MS, Arial, sans-serif" font-size="27" font-weight="700" fill="#233044" text-anchor="start">Error angular</text>
+<text x="985" y="457" font-family="Arial Unicode MS, Arial, sans-serif" font-size="22" font-weight="400" fill="#5C6A7E" text-anchor="start">e[k] = SP - θ[k]</text>
+<text x="985" y="488" font-family="Arial Unicode MS, Arial, sans-serif" font-size="22" font-weight="400" fill="#5C6A7E" text-anchor="start">consigna vs. angle</text>
+<rect x="1245" y="350" width="300" height="185" rx="20" fill="#F7FAFC" stroke="#DCE5EE" stroke-width="2" filter="url(#shadow)"/>
+<rect x="1245" y="350" width="9" height="185" rx="8" fill="#25B96F"/>
+<circle cx="1299" cy="404" r="28" fill="#25B96F"/>
+<text x="1299" y="415" font-family="Arial Unicode MS, Arial, sans-serif" font-size="30" font-weight="700" fill="white" text-anchor="middle">4</text>
+<text x="1350" y="411" font-family="Arial Unicode MS, Arial, sans-serif" font-size="27" font-weight="700" fill="#233044" text-anchor="start">PID + feed-forward</text>
+<text x="1350" y="457" font-family="Arial Unicode MS, Arial, sans-serif" font-size="22" font-weight="400" fill="#5C6A7E" text-anchor="start">u = PID(e) + FF</text>
+<text x="1350" y="488" font-family="Arial Unicode MS, Arial, sans-serif" font-size="22" font-weight="400" fill="#5C6A7E" text-anchor="start">FF = Kff·SP</text>
+<rect x="1610" y="350" width="300" height="185" rx="20" fill="#F7FAFC" stroke="#DCE5EE" stroke-width="2" filter="url(#shadow)"/>
+<rect x="1610" y="350" width="9" height="185" rx="8" fill="#F05A4F"/>
+<circle cx="1664" cy="404" r="28" fill="#F05A4F"/>
+<text x="1664" y="415" font-family="Arial Unicode MS, Arial, sans-serif" font-size="30" font-weight="700" fill="white" text-anchor="middle">5</text>
+<text x="1715" y="411" font-family="Arial Unicode MS, Arial, sans-serif" font-size="27" font-weight="700" fill="#233044" text-anchor="start">Filtrat i límits</text>
+<text x="1715" y="457" font-family="Arial Unicode MS, Arial, sans-serif" font-size="22" font-weight="400" fill="#5C6A7E" text-anchor="start">suavitzat del control</text>
+<text x="1715" y="488" font-family="Arial Unicode MS, Arial, sans-serif" font-size="22" font-weight="400" fill="#5C6A7E" text-anchor="start">saturació ±32</text>
+<rect x="705" y="665" width="360" height="185" rx="20" fill="#F7FAFC" stroke="#DCE5EE" stroke-width="2" filter="url(#shadow)"/>
+<rect x="705" y="665" width="9" height="185" rx="8" fill="#2F9BDA"/>
+<circle cx="759" cy="719" r="28" fill="#2F9BDA"/>
+<text x="759" y="730" font-family="Arial Unicode MS, Arial, sans-serif" font-size="30" font-weight="700" fill="white" text-anchor="middle">6</text>
+<text x="810" y="726" font-family="Arial Unicode MS, Arial, sans-serif" font-size="27" font-weight="700" fill="#233044" text-anchor="start">Mescla diferencial</text>
+<text x="810" y="772" font-family="Arial Unicode MS, Arial, sans-serif" font-size="22" font-weight="400" fill="#5C6A7E" text-anchor="start">cmdE = base + u</text>
+<text x="810" y="803" font-family="Arial Unicode MS, Arial, sans-serif" font-size="22" font-weight="400" fill="#5C6A7E" text-anchor="start">cmdD = base - u</text>
+<rect x="1155" y="665" width="360" height="185" rx="20" fill="#F7FAFC" stroke="#DCE5EE" stroke-width="2" filter="url(#shadow)"/>
+<rect x="1155" y="665" width="9" height="185" rx="8" fill="#2F9BDA"/>
+<circle cx="1209" cy="719" r="28" fill="#2F9BDA"/>
+<text x="1209" y="730" font-family="Arial Unicode MS, Arial, sans-serif" font-size="30" font-weight="700" fill="white" text-anchor="middle">7</text>
+<text x="1260" y="726" font-family="Arial Unicode MS, Arial, sans-serif" font-size="27" font-weight="700" fill="#233044" text-anchor="start">Enviament SPI</text>
+<text x="1260" y="772" font-family="Arial Unicode MS, Arial, sans-serif" font-size="22" font-weight="400" fill="#5C6A7E" text-anchor="start">master central → ESCs</text>
+<text x="1260" y="803" font-family="Arial Unicode MS, Arial, sans-serif" font-size="22" font-weight="400" fill="#5C6A7E" text-anchor="start">rang de comanda 0...75</text>
+<rect x="1605" y="665" width="360" height="185" rx="20" fill="#F7FAFC" stroke="#DCE5EE" stroke-width="2" filter="url(#shadow)"/>
+<rect x="1605" y="665" width="9" height="185" rx="8" fill="#25B96F"/>
+<circle cx="1659" cy="719" r="28" fill="#25B96F"/>
+<text x="1659" y="730" font-family="Arial Unicode MS, Arial, sans-serif" font-size="30" font-weight="700" fill="white" text-anchor="middle">8</text>
+<text x="1710" y="726" font-family="Arial Unicode MS, Arial, sans-serif" font-size="27" font-weight="700" fill="#233044" text-anchor="start">ESCs + motors</text>
+<text x="1710" y="772" font-family="Arial Unicode MS, Arial, sans-serif" font-size="22" font-weight="400" fill="#5C6A7E" text-anchor="start">PID intern de velocitat</text>
+<text x="1710" y="803" font-family="Arial Unicode MS, Arial, sans-serif" font-size="22" font-weight="400" fill="#5C6A7E" text-anchor="start">BLDC amb hèlices</text>
+<line x1="465" y1="442" x2="497" y2="442" stroke="#748396" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<line x1="830" y1="442" x2="862" y2="442" stroke="#748396" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<line x1="1195" y1="442" x2="1227" y2="442" stroke="#748396" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<line x1="1560" y1="442" x2="1592" y2="442" stroke="#748396" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<line x1="1760" y1="545" x2="990" y2="665" stroke="#748396" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<line x1="1065" y1="757" x2="1137" y2="757" stroke="#748396" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<line x1="1515" y1="757" x2="1587" y2="757" stroke="#748396" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<line x1="1785" y1="850" x2="1785" y2="944" stroke="#748396" stroke-width="5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="260" y="945" width="1680" height="120" rx="22" fill="#F1F6FA" stroke="#CBD7E3" stroke-width="2" filter="url(#shadow)"/>
+<circle cx="334" cy="1006" r="34" fill="#1F7AC0"/>
+<text x="334" y="1018" font-family="Arial Unicode MS, Arial, sans-serif" font-size="34" font-weight="700" fill="white" text-anchor="middle">θ</text>
+<text x="392" y="1000" font-family="Arial Unicode MS, Arial, sans-serif" font-size="29" font-weight="700" fill="#233044" text-anchor="start">Planta física</text>
+<text x="392" y="1040" font-family="Arial Unicode MS, Arial, sans-serif" font-size="24" font-weight="400" fill="#5C6A7E" text-anchor="start">Parell diferencial dels motors → inclinació del balancí → nova lectura de la IMU</text>
+<polyline points="300,1005 140,1005 140,443 150,443" fill="none" stroke="#546679" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrowDark)"/>
+<rect x="150" y="890" width="395" height="40" rx="14" fill="#EEF4F9" stroke="#D4E0EA" stroke-width="1"/>
+<text x="170" y="917" font-family="Arial Unicode MS, Arial, sans-serif" font-size="20" font-weight="700" fill="#546679" text-anchor="start">retroalimentació de l’angle estimat</text>
+</svg>
